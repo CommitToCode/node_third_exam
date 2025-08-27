@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Users - BlogApp</title>
+</head>
+<body style="font-family: Arial, sans-serif; margin:0; padding:0; background:#f8f9fa;">
+
+  <!-- Header -->
+  <nav style="background:#343a40; padding:12px; color:#fff; display:flex; align-items:center;">
+    <div style="flex:1;">
+      <!-- <a href="/register" style="color:#fff; text-decoration:none; margin-right:15px;">Home</a> -->
+      <a href="/blogs" style="color:#fff; text-decoration:none; margin-right:15px;">Blogs</a>
+      <% if (!currentUser) { %>
+        <a href="/login" style="color:#fff; text-decoration:none; margin-right:15px;">Login</a>
+        <a href="/register" style="color:#fff; text-decoration:none;">Register</a>
+      <% } else { %>
+        <a href="/dashboard" style="color:#fff; text-decoration:none; margin-right:15px;">Dashboard</a>
+        <% if (currentUser.role === 'admin') { %>
+          <a href="/users" style="color:#fff; text-decoration:none; margin-right:15px;">Users</a>
+        <% } %>
+        <a href="/logout" style="color:#fff; text-decoration:none;">Logout</a>
+        <span style="margin-left:20px; font-size:14px;">
+  👋 Hello, <%= currentUser.name %> (<%= currentUser.role %>)
+</span>
+
+      <% } %>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main style="max-width:900px; margin:40px auto; background:#fff; padding:25px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.15);">
+
+    
+    <% if (success && success.length > 0) { %>
+      <ul style="list-style:none; padding:0; margin-bottom:20px;">
+        <% success.forEach(msg => { %>
+          <li style="background:#d4edda; color:#155724; padding:10px; margin-bottom:8px; border-radius:4px; font-size:14px;">
+            ✅ <%= msg %>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+
+    <% if (error && error.length > 0) { %>
+      <ul style="list-style:none; padding:0; margin-bottom:20px;">
+        <% error.forEach(msg => { %>
+          <li style="background:#f8d7da; color:#721c24; padding:10px; margin-bottom:8px; border-radius:4px; font-size:14px;">
+            ⚠️ <%= msg %>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+
+    <h2 style="text-align:center; color:#343a40; margin-bottom:20px;">Users</h2>
+    <table style="width:100%; border-collapse:collapse; font-size:15px;">
+      <thead>
+        <tr style="background:#343a40; color:#fff;">
+          <th style="padding:12px; text-align:left;">Name</th>
+          <th style="padding:12px; text-align:left;">Email</th>
+          <th style="padding:12px; text-align:left;">Role</th>
+          <th style="padding:12px; text-align:center;">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% users.forEach(u => { %>
+          <tr id="user-<%= u._id %>" style="border-bottom:1px solid #ddd;">
+            <td style="padding:10px;"><%= u.name %></td>
+            <td style="padding:10px; color:#555;"><%= u.email %></td>
+            <td style="padding:10px; text-transform:capitalize;"><%= u.role %></td>
+            <td style="padding:10px; text-align:center;">
+              <% if (currentUser.role === 'admin' && currentUser.id !== u._id.toString()) { %>
+                <form method="post" action="/users/<%= u._id %>?_method=DELETE" 
+                      onsubmit="return confirm('Delete user?')" 
+                      style="display:inline;">
+                  <button type="submit" 
+                          style="background:#dc3545; color:#fff; border:none; padding:7px 12px; border-radius:4px; cursor:pointer;">
+                    🗑 Delete
+                  </button>
+                </form>
+              <% } else { %>
+                <span style="color:#888;">-</span>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </main>
+
+  
+  <footer style="text-align:center; padding:15px; background:#343a40; color:#fff; margin-top:40px;">
+    <p>&copy; <%= new Date().getFullYear() %> BlogApp</p>
+  </footer>
+
+</body>
+</html>

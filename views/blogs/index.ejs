@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>All Blogs - BlogApp</title>
+</head>
+<body style="font-family: Arial, sans-serif; margin:0; padding:0; background:#f8f9fa;">
+
+  
+  <nav style="background:#343a40; padding:12px; color:#fff; display:flex; align-items:center;">
+    <div style="flex:1;">
+      <a href="/blogs" style="color:#fff; text-decoration:none; margin-right:15px;">Blogs</a>
+      <% if (!currentUser) { %>
+        <a href="/login" style="color:#fff; text-decoration:none; margin-right:15px;">Login</a>
+        <a href="/register" style="color:#fff; text-decoration:none;">Register</a>
+      <% } else { %>
+        <a href="/dashboard" style="color:#fff; text-decoration:none; margin-right:15px;">Dashboard</a>
+        <% if (currentUser.role === 'admin') { %>
+          <a href="/users" style="color:#fff; text-decoration:none; margin-right:15px;">Users</a>
+        <% } %>
+        <a href="/logout" style="color:#fff; text-decoration:none;">Logout</a>
+        <span style="margin-left:20px; font-size:14px;">👋 Hello, <%= currentUser.name %></span>
+      <% } %>
+    </div>
+  </nav>
+
+  
+  <main style="max-width:1000px; margin:40px auto; padding:0 15px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:25px;">
+      <h2 style="color:#343a40; margin:0;">All Blogs</h2>
+      <% if (currentUser) { %>
+        <a href="/blogs/create" style="background:#007bff; color:#fff; padding:10px 16px; border-radius:5px; text-decoration:none; font-size:14px;">
+          ➕ Create New Blog
+        </a>
+      <% } %>
+    </div>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap:20px;">
+      <% blogs.forEach(b => { %>
+        <div style="background:#fff; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.15); overflow:hidden;">
+          <% if (b.image) { %>
+            <img src="<%= b.image %>" alt="Blog Image" style="width:100%; height:180px; object-fit:cover;">
+          <% } %>
+          <div style="padding:15px;">
+            <h3 style="margin-top:0; margin-bottom:10px; font-size:18px;">
+              <a href="/blogs/<%= b._id %>" style="color:#007bff; text-decoration:none;">
+                <%= b.title %>
+              </a>
+            </h3>
+            <p style="margin:0; color:#6c757d; font-size:14px;">
+              By <strong><%= b.author && b.author.name ? b.author.name : 'Unknown' %></strong> • 
+              <%= new Date(b.createdAt).toLocaleString() %>
+            </p>
+
+            <% if (currentUser && b.author && (String(currentUser.id) === String(b.author._id) || currentUser.role === 'admin')) { %>
+              <div style="margin-top:10px; display:flex; gap:8px;">
+                <a href="/blogs/edit/<%= b._id %>" style="flex:1; background:#ffc107; color:#fff; text-align:center; padding:6px 0; border-radius:4px; text-decoration:none; font-size:13px;">✏️ Edit</a>
+                <form action="/blogs/<%= b._id %>?_method=DELETE" method="post" style="flex:1;" onsubmit="return confirm('Delete blog?')">
+                  <button type="submit" style="width:100%; background:#dc3545; color:#fff; border:none; padding:6px 0; border-radius:4px; font-size:13px; cursor:pointer;">🗑️ Delete</button>
+                </form>
+              </div>
+            <% } %>
+
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </main>
+
+  
+  <footer style="text-align:center; padding:15px; background:#343a40; color:#fff; margin-top:40px;">
+    <p>&copy; <%= new Date().getFullYear() %> BlogApp</p>
+  </footer>
+
+</body>
+</html>

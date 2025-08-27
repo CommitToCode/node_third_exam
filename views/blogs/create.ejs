@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Create Blog - BlogApp</title>
+</head>
+<body style="font-family: Arial, sans-serif; margin:0; padding:0; background:#f8f9fa;">
+
+  <!-- Header -->
+  <nav style="background:#343a40; padding:12px; color:#fff; display:flex; align-items:center;">
+    <div style="flex:1;">
+      <!-- <a href="/" style="color:#fff; text-decoration:none; margin-right:15px;">Home</a> -->
+      <a href="/blogs" style="color:#fff; text-decoration:none; margin-right:15px;">Blogs</a>
+      <% if (!currentUser) { %>
+        <a href="/login" style="color:#fff; text-decoration:none; margin-right:15px;">Login</a>
+        <a href="/register" style="color:#fff; text-decoration:none;">Register</a>
+      <% } else { %>
+        <a href="/dashboard" style="color:#fff; text-decoration:none; margin-right:15px;">Dashboard</a>
+        <% if (currentUser.role === 'admin') { %>
+          <a href="/users" style="color:#fff; text-decoration:none; margin-right:15px;">Users</a>
+        <% } %>
+        <a href="/logout" style="color:#fff; text-decoration:none;">Logout</a>
+        <span style="margin-left:20px; font-size:14px;">👋 Hello, <%= currentUser.name %></span>
+      <% } %>
+    </div>
+  </nav>
+
+  
+  <main style="max-width:600px; margin:40px auto; background:#fff; padding:25px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.15);">
+    <h2 style="color:#343a40; margin-top:0; margin-bottom:20px;">Create Blog</h2>
+
+    <form action="/blogs" method="post" enctype="multipart/form-data" style="display:flex; flex-direction:column; gap:15px;">
+
+      <div style="display:flex; flex-direction:column;">
+        <label style="margin-bottom:5px; font-weight:bold;">Title</label>
+        <input name="title" required
+               style="padding:10px; border:1px solid #ccc; border-radius:5px; font-size:14px;">
+      </div>
+
+      <div style="display:flex; flex-direction:column;">
+        <label style="margin-bottom:5px; font-weight:bold;">Content</label>
+        <textarea name="content" rows="8" required
+                  style="padding:10px; border:1px solid #ccc; border-radius:5px; font-size:14px; resize:vertical;"></textarea>
+      </div>
+
+      <div style="display:flex; flex-direction:column;">
+        <label style="margin-bottom:5px; font-weight:bold;">Image</label>
+        <input type="file" name="image" accept="image/*"
+               style="padding:5px; font-size:14px;">
+      </div>
+
+      <button type="submit"
+              style="padding:12px; background:#28a745; color:#fff; border:none; border-radius:5px; cursor:pointer; font-size:16px;">
+        ➕ Create
+      </button>
+    </form>
+  </main>
+
+  
+  <footer style="text-align:center; padding:15px; background:#343a40; color:#fff; margin-top:40px;">
+    <p>&copy; <%= new Date().getFullYear() %> BlogApp</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+body { font-family: Arial, Helvetica, sans-serif; margin: 0; padding: 0 20px; }
+nav { background: #f0f0f0; padding: 8px 16px; }
+.flash { padding: 10px; margin: 10px 0; }
+.flash.success { background: #dbffd6; border: 1px solid #0f0; }
+.flash.error { background: #ffd6d6; border: 1px solid #f00; }
+table { width: 100%; border-collapse: collapse; }
+table, th, td { border: 1px solid #ccc; padding: 6px; }
+img { max-width: 100%; height: auto; }

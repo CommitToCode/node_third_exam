@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard - BlogApp</title>
+</head>
+
+<body style="font-family: Arial, sans-serif; margin:0; padding:0; background:#f8f9fa;">
+
+  <!-- Header -->
+  <nav style="background:#343a40; padding:12px; color:#fff; display:flex; align-items:center;">
+    <div style="flex:1;">
+      <a href="/blogs" style="color:#fff; text-decoration:none; margin-right:15px;">Blogs</a>
+      <% if (!currentUser) { %>
+        <a href="/login" style="color:#fff; text-decoration:none; margin-right:15px;">Login</a>
+        <a href="/register" style="color:#fff; text-decoration:none;">Register</a>
+        <% } else { %>
+          <a href="/dashboard" style="color:#fff; text-decoration:none; margin-right:15px;">Dashboard</a>
+          <% if (currentUser.role==='admin' ) { %>
+            <a href="/users" style="color:#fff; text-decoration:none; margin-right:15px;">Users</a>
+            <% } %>
+              <a href="/logout" style="color:#fff; text-decoration:none;">Logout</a>
+              <span style="margin-left:20px; font-size:14px;">👋 Hello, <%= currentUser.name %></span>
+              <% } %>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main
+    style="max-width:600px; margin:40px auto; background:#fff; padding:25px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.15); text-align:center;">
+    <% if (messages && messages.length> 0) { %>
+      <ul style="list-style:none; padding:0; margin-bottom:20px;">
+        <% messages.forEach(msg=> { %>
+          <li
+            style="background:#d4edda; color:#155724; padding:10px; margin-bottom:8px; border-radius:4px; font-size:14px;">
+            <%= msg %>
+          </li>
+          <% }) %>
+      </ul>
+      <% } %>
+
+        <h2 style="color:#343a40; margin-bottom:10px;">Dashboard</h2>
+        <p style="font-size:16px; margin-bottom:25px;">Welcome,
+          <strong>
+            <%= user.name %>
+          </strong> (<%= user.role %>)
+            <% if (user. profileImage) { %>
+              <br>
+              <img src="<%= user.profileImage %>" alt="Profile Image"
+                style="width:80px; height:80px; border-radius:50%; margin-top:10px; object-fit:cover;">
+              <% } %>
+        </p>
+
+        <div style="display:flex; flex-direction:column; gap:15px; align-items:center;">
+          <a href="/blogs/create"
+            style="display:inline-block; width:80%; padding:12px; background:#007bff; color:#fff; text-decoration:none; border-radius:6px; font-size:16px;">
+            ➕ Create a Blog
+          </a>
+          <a href="/blogs"
+            style="display:inline-block; width:80%; padding:12px; background:#28a745; color:#fff; text-decoration:none; border-radius:6px; font-size:16px;">
+            📖 View Blogs
+          </a>
+        </div>
+  </main>
+
+  <!-- Footer -->
+  <footer style="text-align:center; padding:15px; background:#343a40; color:#fff; margin-top:40px;">
+    <p>&copy; <%= new Date().getFullYear() %> BlogApp</p>
+  </footer>
+
+</body>
+
+</html>
